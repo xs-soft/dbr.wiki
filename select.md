@@ -74,3 +74,27 @@ dbr.Select("name").From("user").Where("level=?",level).ReturnStrings()
 .ReturnUint64()
 .ReturnUint64s()
 ```
+
+8.连表查询
+```go
+dbr.Select("name").From("user").Join("item","user.id=item.userid")
+//别名处理
+dbr.Select("name").From("user",u).Join("item as i","u.id=i.userid")
+//join操作代表了数据库的innerjoin
+其中Join方法还有
+.LeftJoin(table,on)
+.RightJoin(table,on)
+.FullJoin(table,on)
+
+```
+
+9.执行期间输出Sql语句
+```go
+dbr.Select("*").From("user").Load(&users)
+```
+
+10.DISTINCT 去重
+```go
+dbr.Select("name").DISTINCT().From("user").Load(&users)
+```
+
