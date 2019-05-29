@@ -98,3 +98,17 @@ dbr.Select("*").From("user").Load(&users)
 dbr.Select("name").DISTINCT().From("user").Load(&users)
 ```
 
+11.Maps与Lists
+在某一些情况下,比如要显示动态列表.需要获得一个二维结构.来表示查询出来的多行数据.则额外增加了此方法
+```go
+//type Maps map[string]interface{}
+m:=[]dbr.Maps{}
+dbr.Select("*").From("user").Maps(&m)
+//每一行数据都是一个dbr.Maps,其中string键为字段名,值为实际类型为string的interface{}
+```
+如果确定每一列的位置,希望提高性能.直接使用切片来代表每一行数据
+```go
+//type Lists []interface{}
+l:=[]dbr.Lists{}
+db.Session().Select("*").From("会员").Lists(&l)
+```
