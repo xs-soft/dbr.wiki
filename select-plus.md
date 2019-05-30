@@ -106,8 +106,7 @@ func TestSliceWithSQLScannerSelect(t *testing.T) {
 
 Load操作之InterfaceLoader
 我希望把数据载入到一个[]interface
-因为去的数据以后,要送到一些特定接口函数
-但是数据加载时还要指定interface的具体结构
+但是数据加载时还要指定interface的实际结构
 
 ```go
 func TestInterfaceLoader(t *testing.T) {
