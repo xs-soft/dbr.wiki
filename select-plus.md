@@ -1,4 +1,11 @@
 ### 高级查询操作
+支持使用map结构取得多行记录
+以字段名作为每行map的键
+```go
+datas:=[]map[string]string{}
+dbr.Select("*").From("user").Load(&datas)
+```
+
 来自于dbr的测试用例
 ***
 直接上原版测试用例代码
