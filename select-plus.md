@@ -109,7 +109,7 @@ Load操作之InterfaceLoader
 因为去的数据以后,要送到一些特定接口函数
 但是数据加载时还要指定interface的具体结构
 
-```
+```go
 func TestInterfaceLoader(t *testing.T) {
 	for _, sess := range testSession {
 		reset(t, sess)
